@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Panel · Carlos &amp; Valentina</title>
+  <link rel="icon" href="../assets/img/divisor.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="login-page">
+
+  <!-- ---------- Acceso con clave ---------- -->
+  <main class="login" id="loginView">
+    <img src="../assets/img/flores-esquina.svg" class="login__flowers" alt="" aria-hidden="true">
+    <form class="login__card" id="loginForm" autocomplete="off">
+      <img src="../assets/img/divisor.svg" alt="" class="login__divider" aria-hidden="true">
+      <h1><span data-cfg="novio">Carlos</span> <em>&amp;</em> <span data-cfg="novia">Valentina</span></h1>
+      <p class="muted">Panel de administración</p>
+      <p class="alert" id="loginError" role="alert" hidden></p>
+      <label>Clave de acceso<input id="adminKey" name="key" type="password" required autocomplete="current-password"></label>
+      <button class="btn btn--solid" type="submit" id="loginBtn">Ingresar</button>
+      <a class="back" href="../">← Volver a la invitación</a>
+    </form>
+  </main>
+
+  <!-- ---------- Panel ---------- -->
+  <div id="appView" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__names"><span data-cfg="novio">Carlos</span> <em>&amp;</em> <span data-cfg="novia">Valentina</span></span>
+        <span class="brand__sub">Panel · <span data-cfg="fechaTexto">21 . 11 . 2027</span></span>
+      </div>
+      <nav class="topbar__nav">
+        <span class="sync" id="sync">Sincronizando…</span>
+        <button class="linklike" id="refresh" type="button">Actualizar</button>
+        <a href="#" id="sheetLink" target="_blank" rel="noopener" hidden>Abrir Google Sheet</a>
+        <a href="../" target="_blank" rel="noopener">Ver invitación</a>
+        <button class="linklike logout" id="logout" type="button">Cerrar sesión</button>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <section class="stats" aria-label="Resumen">
+        <article class="stat"><span class="stat__label">Confirmados</span><strong class="stat__value" id="stConfirmados">–</strong><span class="stat__hint">registros que asisten</span></article>
+        <article class="stat"><span class="stat__label">Declinados</span><strong class="stat__value" id="stDeclinados">–</strong><span class="stat__hint">no podrán asistir</span></article>
+        <article class="stat stat--accent"><span class="stat__label">Personas que asisten</span><strong class="stat__value" id="stPersonas">–</strong><span class="stat__hint">cupos totales</span></article>
+        <article class="stat"><span class="stat__label">Canciones</span><strong class="stat__value" id="stCanciones">–</strong><span class="stat__hint">sugeridas</span></article>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" role="tab" aria-selected="true" data-tab="tabRsvp">Asistencia (RSVP)</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="tabSongs">Canciones sugeridas</button>
+      </div>
+
+      <!-- Pestaña RSVP -->
+      <section class="panel" id="tabRsvp" role="tabpanel">
+        <div class="toolbar">
+          <input type="search" id="qRsvp" placeholder="Buscar por nombre, nota o mensaje…" aria-label="Buscar invitados">
+          <select id="fEstado" aria-label="Filtrar por estado">
+            <option value="todos">Todos</option>
+            <option value="si">Asisten</option>
+            <option value="no">No asisten</option>
+          </select>
+          <div class="toolbar__actions">
+            <button class="btn btn--solid" id="xlsxRsvp" type="button">Descargar Excel (.xlsx)</button>
+          </div>
+        </div>
+        <p class="count" id="countRsvp"></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr>
+              <th>Fecha de registro</th><th>Nombre</th><th>Estado</th><th class="num">Personas</th><th>Alergias / Notas</th><th>Mensaje</th><th class="act"><span class="sr">Acciones</span></th>
+            </tr></thead>
+            <tbody id="tbRsvp"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Pestaña Canciones -->
+      <section class="panel" id="tabSongs" role="tabpanel" hidden>
+        <div class="toolbar">
+          <input type="search" id="qSongs" placeholder="Buscar canción, artista o persona…" aria-label="Buscar canciones">
+          <div class="toolbar__actions">
+            <button class="btn" id="dedupe" type="button">Eliminar repetidas</button>
+            <button class="btn btn--solid" id="xlsxSongs" type="button">Descargar Playlist (.xlsx)</button>
+          </div>
+        </div>
+        <p class="count" id="countSongs"></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Fecha</th><th>Canción</th><th>Artista</th><th>Sugerida por</th><th class="act"><span class="sr">Acciones</span></th></tr></thead>
+            <tbody id="tbSongs"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="../config.js"></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

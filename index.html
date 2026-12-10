@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carlos &amp; Valentina · 21 . 11 . 2027</title>
+  <meta name="description" content="Invitación a la boda de Carlos & Valentina — 21 de noviembre de 2027">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta property="og:title" content="Carlos & Valentina · Nos casamos">
+  <meta property="og:description" content="21 de noviembre de 2027. ¡Confirma tu asistencia!">
+  <link rel="icon" href="assets/img/divisor.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="none" hidden></audio>
+<button class="music-toggle" id="musicToggle" type="button" aria-label="Reproducir música" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <img class="corner corner--tl" src="assets/img/flores-esquina.svg" alt="" aria-hidden="true">
+  <img class="corner corner--br" src="assets/img/flores-esquina.svg" alt="" aria-hidden="true">
+
+  <div class="hero__inner reveal">
+    <p class="eyebrow">Nos casamos</p>
+    <h1 class="hero__names">
+      <span data-cfg="novio">Carlos</span>
+      <span class="amp">&amp;</span>
+      <span data-cfg="novia">Valentina</span>
+    </h1>
+    <p class="hero__phrase" data-cfg="fraseBienvenida"></p>
+    <p class="hero__date" data-cfg="fechaTexto">21 . 11 . 2027</p>
+
+    <div class="countdown" id="countdown" aria-live="off">
+      <div class="countdown__item"><span data-unit="d">000</span><small>Días</small></div>
+      <div class="countdown__item"><span data-unit="h">00</span><small>Horas</small></div>
+      <div class="countdown__item"><span data-unit="m">00</span><small>Minutos</small></div>
+      <div class="countdown__item"><span data-unit="s">00</span><small>Segundos</small></div>
+    </div>
+    <p class="countdown__done" id="countdownDone" hidden>¡Hoy es el gran día!</p>
+
+    <a class="btn btn--ghost" href="#rsvp">Confirmar asistencia</a>
+  </div>
+  <a class="scroll-hint" href="#itinerario" aria-label="Bajar a itinerario"><span></span></a>
+</header>
+
+<main>
+  <!-- ================= ITINERARIO ================= -->
+  <section class="section" id="itinerario">
+    <div class="container reveal">
+      <img class="divider" src="assets/img/divisor.svg" alt="" aria-hidden="true">
+      <p class="eyebrow" data-cfg="fechaLarga"></p>
+      <h2 class="section__title">Itinerario</h2>
+      <div class="timeline" id="timeline"><!-- generado desde config.js --></div>
+    </div>
+  </section>
+
+  <!-- ================= DETALLES ================= -->
+  <section class="section section--tint" id="detalles">
+    <img class="corner corner--tr" src="assets/img/flores-esquina.svg" alt="" aria-hidden="true">
+    <div class="container reveal">
+      <img class="divider" src="assets/img/divisor.svg" alt="" aria-hidden="true">
+      <h2 class="section__title">Detalles</h2>
+      <div class="details">
+        <article class="card detail reveal">
+          <div class="icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2-2"/><path d="M12 6v1.5L3 15a1.2 1.2 0 0 0 .8 2.1h16.4A1.2 1.2 0 0 0 21 15l-9-7.5"/></svg>
+          </div>
+          <p class="eyebrow">Código de vestimenta</p>
+          <h3 class="detail__title" data-cfg="dressCode.titulo"></h3>
+          <p class="pre" data-cfg="dressCode.texto"></p>
+        </article>
+        <article class="card detail reveal">
+          <div class="icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg>
+          </div>
+          <p class="eyebrow">Mesa de regalos</p>
+          <h3 class="detail__title" data-cfg="regalos.titulo"></h3>
+          <p class="pre" data-cfg="regalos.texto"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALERÍA (opcional, se muestra si config.galeria tiene fotos) ================= -->
+  <section class="section" id="galeria" hidden>
+    <div class="container reveal">
+      <img class="divider" src="assets/img/divisor.svg" alt="" aria-hidden="true">
+      <h2 class="section__title">Nuestra historia</h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- ================= RSVP ================= -->
+  <section class="section" id="rsvp">
+    <div class="container container--narrow reveal">
+      <img class="divider" src="assets/img/divisor.svg" alt="" aria-hidden="true">
+      <h2 class="section__title">Confirma tu asistencia</h2>
+      <p class="section__lead">Nos encantaría contar contigo. Por favor confírmanos antes del <strong data-cfg="fechaLimiteRSVP"></strong>.</p>
+
+      <form class="card form" id="rsvpForm" novalidate>
+        <!-- Honeypot anti-spam: invisible para personas, los bots suelen llenarlo -->
+        <div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="honeypot" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="field">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" name="nombre" type="text" maxlength="150" autocomplete="name" required placeholder="Tu nombre y apellido">
+        </div>
+
+        <fieldset class="field">
+          <legend>¿Asistirás?</legend>
+          <div class="choice">
+            <label class="choice__opt"><input type="radio" name="asistencia" value="si" checked><span>Sí, ahí estaré</span></label>
+            <label class="choice__opt"><input type="radio" name="asistencia" value="no"><span>No podré asistir</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="fieldPersonas">
+          <label for="acompanantes">Número de personas (incluyéndote)</label>
+          <select id="acompanantes" name="acompanantes"><!-- opciones según config.maxPersonas --></select>
+        </div>
+
+        <div class="field" id="fieldAlergias">
+          <label for="alergias">Restricciones alimentarias / alergias <span class="opt">(opcional)</span></label>
+          <input id="alergias" name="alergias" type="text" maxlength="500" placeholder="Ej. vegetariano, alergia a mariscos…">
+        </div>
+
+        <div class="field">
+          <label for="mensaje">Mensaje para los novios <span class="opt">(opcional)</span></label>
+          <textarea id="mensaje" name="mensaje" rows="3" maxlength="1000" placeholder="Unas palabras para los novios…"></textarea>
+        </div>
+
+        <button class="btn btn--solid btn--block" type="submit">Enviar confirmación</button>
+        <p class="form__msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="card form__closed" id="rsvpClosed" hidden>El registro de asistencia ya está cerrado. ¡Gracias!</p>
+    </div>
+  </section>
+
+  <!-- ================= MÚSICA ================= -->
+  <section class="section section--tint" id="musica">
+    <img class="corner corner--bl" src="assets/img/flores-esquina.svg" alt="" aria-hidden="true">
+    <div class="container container--narrow reveal">
+      <img class="divider" src="assets/img/divisor.svg" alt="" aria-hidden="true">
+      <div class="icon-circle icon-circle--center" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      </div>
+      <h2 class="section__title">¿Qué canción no puede faltar en la pista?</h2>
+      <p class="section__lead">Ayúdanos a armar la playlist de la fiesta.</p>
+
+      <form class="card form" id="songForm" novalidate>
+        <div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="honeypot" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form__row">
+          <div class="field">
+            <label for="cancion">Canción</label>
+            <input id="cancion" name="cancion" type="text" maxlength="200" required placeholder="Nombre de la canción">
+          </div>
+          <div class="field">
+            <label for="artista">Artista</label>
+            <input id="artista" name="artista" type="text" maxlength="200" required placeholder="Artista o banda">
+          </div>
+        </div>
+        <div class="field">
+          <label for="sugerida_por">¿Quién la sugiere? <span class="opt">(opcional)</span></label>
+          <input id="sugerida_por" name="sugerida_por" type="text" maxlength="150" placeholder="Tu nombre">
+        </div>
+        <button class="btn btn--solid btn--block" type="submit">Agregar a la playlist</button>
+        <p class="form__msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img class="divider" src="assets/img/divisor.svg" alt="" aria-hidden="true">
+  <p class="footer__names"><span data-cfg="novio">Carlos</span> <span class="amp">&amp;</span> <span data-cfg="novia">Valentina</span></p>
+  <p class="footer__date" data-cfg="fechaTexto">21 . 11 . 2027</p>
+  <p class="footer__hashtag" data-cfg="hashtag" hidden></p>
+  <p class="footer__thanks">Gracias por ser parte de nuestra historia</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
